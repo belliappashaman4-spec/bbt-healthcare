@@ -7,7 +7,7 @@ import type {
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://bbthealthcare.com";
+  "https://www.bbthealthcare.in";
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   hospital_name: "BBT Healthcare",
