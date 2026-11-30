@@ -96,13 +96,29 @@ export async function requireHospitalAdmin() {
     };
   }
 
-  const service = createSupabaseServiceClient() ?? supabase;
-  const { data: adminProfile } = await service
-    .from("admin_users")
-    .select("user_id, email, full_name, role, is_active")
-    .eq("user_id", user.id)
-    .eq("is_active", true)
-    .maybeSingle();
+  const service = createSupabaseServiceClient();
+  let adminProfile = null;
+
+  if (service) {
+    const { data } = await service
+      .from("admin_users")
+      .select("user_id, email, full_name, role, is_active")
+      .eq("user_id", user.id)
+      .eq("is_active", true)
+      .maybeSingle();
+    adminProfile = data;
+  }
+
+  // Fallback to authenticated user's own session (RLS allows user_id = auth.uid())
+  if (!adminProfile) {
+    const { data } = await supabase
+      .from("admin_users")
+      .select("user_id, email, full_name, role, is_active")
+      .eq("user_id", user.id)
+      .eq("is_active", true)
+      .maybeSingle();
+    adminProfile = data;
+  }
 
   if (!adminProfile) {
     return {
