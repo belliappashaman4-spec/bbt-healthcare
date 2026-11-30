@@ -22,6 +22,11 @@ export default async function AdminPage() {
             but is not listed as an active staff member in{" "}
             <code>public.admin_users</code>. Ask a super-admin to grant access.
           </p>
+          {auth.diagnostic && (
+            <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-left font-mono text-xs text-amber-900">
+              Diagnostic: {auth.diagnostic}
+            </p>
+          )}
         </section>
       );
     }

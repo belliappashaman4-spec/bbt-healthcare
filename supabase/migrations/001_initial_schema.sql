@@ -40,16 +40,28 @@ CREATE POLICY "Admins can read admin_users"
   TO authenticated
   USING (public.is_hospital_admin() OR user_id = auth.uid());
 
+CREATE OR REPLACE FUNCTION public.is_super_admin()
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1
+    FROM public.admin_users
+    WHERE user_id = auth.uid()
+      AND role = 'super_admin'
+      AND is_active = TRUE
+  );
+$$;
+
 DROP POLICY IF EXISTS "Super admins can manage admin_users" ON public.admin_users;
 CREATE POLICY "Super admins can manage admin_users"
   ON public.admin_users FOR ALL
   TO authenticated
-  USING (
-    EXISTS (
-      SELECT 1 FROM public.admin_users
-      WHERE user_id = auth.uid() AND role = 'super_admin' AND is_active = TRUE
-    )
-  );
+  USING (public.is_super_admin())
+  WITH CHECK (public.is_super_admin());
 
 -- -----------------------------------------------------------------------------
 -- 2. Hospital Site Settings (Editable via Admin Dashboard)

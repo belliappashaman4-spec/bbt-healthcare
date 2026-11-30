@@ -26,8 +26,8 @@ export async function createSupabaseServerClient() {
 
   const cookieStore = await cookies();
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    process.env.NEXT_PUBLIC_SUPABASE_URL!.trim(),
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!.trim(),
     {
       cookies: {
         getAll() {
@@ -57,8 +57,8 @@ export function createSupabaseServiceClient() {
   if (!isServiceRoleConfigured()) return null;
 
   return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    process.env.NEXT_PUBLIC_SUPABASE_URL!.trim(),
+    process.env.SUPABASE_SERVICE_ROLE_KEY!.trim(),
     {
       auth: {
         autoRefreshToken: false,
@@ -79,6 +79,7 @@ export async function requireHospitalAdmin() {
       reason: "supabase_unconfigured" as const,
       user: null,
       adminProfile: null,
+      diagnostic: null,
     };
   }
 
@@ -93,31 +94,41 @@ export async function requireHospitalAdmin() {
       reason: "unauthenticated" as const,
       user: null,
       adminProfile: null,
+      diagnostic: null,
     };
   }
 
   const service = createSupabaseServiceClient();
   let adminProfile = null;
+  const diagnostics: string[] = [];
 
   if (service) {
-    const { data } = await service
+    const { data, error: serviceError } = await service
       .from("admin_users")
       .select("user_id, email, full_name, role, is_active")
       .eq("user_id", user.id)
       .eq("is_active", true)
       .maybeSingle();
     adminProfile = data;
+    if (serviceError) {
+      diagnostics.push(`service_role query error: ${serviceError.message}`);
+    }
+  } else {
+    diagnostics.push("SUPABASE_SERVICE_ROLE_KEY is not configured");
   }
 
   // Fallback to authenticated user's own session (RLS allows user_id = auth.uid())
   if (!adminProfile) {
-    const { data } = await supabase
+    const { data, error: sessionError } = await supabase
       .from("admin_users")
       .select("user_id, email, full_name, role, is_active")
       .eq("user_id", user.id)
       .eq("is_active", true)
       .maybeSingle();
     adminProfile = data;
+    if (sessionError) {
+      diagnostics.push(`session query error: ${sessionError.message}`);
+    }
   }
 
   if (!adminProfile) {
@@ -126,6 +137,7 @@ export async function requireHospitalAdmin() {
       reason: "forbidden" as const,
       user,
       adminProfile: null,
+      diagnostic: diagnostics.join(" | ") || `No active row in public.admin_users for user_id ${user.id}`,
     };
   }
 
@@ -134,5 +146,6 @@ export async function requireHospitalAdmin() {
     reason: null,
     user,
     adminProfile,
+    diagnostic: null,
   };
 }
