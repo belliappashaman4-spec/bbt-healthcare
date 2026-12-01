@@ -567,7 +567,7 @@ export const VERIFIED_FACILITIES: FacilityItem[] = [
       "Direct support from Orthopedic, General & Plastic Surgery consultants",
     ],
     icon_name: "ShieldAlert",
-    image: "/images/surgical-robotic-suite.jpg",
+    image: "/images/bbt-minor-ot-trauma.jpg",
   },
   {
     id: "fac-minor-ot",
@@ -581,7 +581,7 @@ export const VERIFIED_FACILITIES: FacilityItem[] = [
       "Foreign body removal and specialized post-op dressings",
     ],
     icon_name: "Scissors",
-    image: "/images/surgical-robotic-suite.jpg",
+    image: "/images/bbt-minor-ot-trauma.jpg",
   },
   {
     id: "fac-premium-daycare",
@@ -770,7 +770,7 @@ export const DEFAULT_GALLERY_ITEMS: GalleryItem[] = [
     category: "Surgical & OT",
     caption:
       "Sterile clinical environment for Minor OT procedures and specialist surgical care pathways.",
-    image_url: "/images/surgical-robotic-suite.jpg",
+    image_url: "/images/bbt-minor-ot-trauma.jpg",
     display_order: 4,
     is_active: true,
   },

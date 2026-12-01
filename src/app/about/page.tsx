@@ -177,7 +177,7 @@ export default async function AboutPage() {
                 </div>
                 <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 sm:col-span-2">
                   <Image
-                    src="/images/surgical-robotic-suite.jpg"
+                    src="/images/bbt-minor-ot-trauma.jpg"
                     alt="Minor OT and minimally invasive surgical environment at BBT Healthcare"
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"

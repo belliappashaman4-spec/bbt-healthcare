@@ -137,7 +137,7 @@ export default async function FacilitiesPage() {
               label: "Observation Ward, Premium Day Care & Tertiary Monitoring",
             },
             {
-              img: "/images/surgical-robotic-suite.jpg",
+              img: "/images/bbt-minor-ot-trauma.jpg",
               label: "Minor OT Cases & Laparoscopic / Robotic Consultations",
             },
             {

@@ -636,7 +636,7 @@ export default async function HomePage() {
                 desc: "Continuous multi-parameter bedside monitoring (ECG, SpO2, BP) with calm recovery bays for safe same-day medical and post-procedure care.",
               },
               {
-                image: "/images/surgical-robotic-suite.jpg",
+                image: "/images/bbt-minor-ot-trauma.jpg",
                 badge: "Surgical & Acute Care",
                 title: "Trauma Care, Minor OT & Robotic Consultation",
                 desc: "Sterile Minor OT for outpatient surgical cases and trauma wound care, paired with laparoscopic, plastic, and robotic transplant specialists.",
