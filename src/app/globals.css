@@ -75,6 +75,21 @@
   box-shadow: 0 4px 14px rgba(30, 95, 154, 0.09), 0 12px 30px rgba(13, 43, 74, 0.055);
 }
 
+@keyframes botPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-bot-pop {
+  animation: botPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media print {
   .no-print {
     display: none !important;
