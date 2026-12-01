@@ -1,11 +1,13 @@
 import {
   Activity,
   ArrowRight,
+  Baby,
   CalendarCheck,
   CheckCircle2,
   Clock,
   Droplets,
   ExternalLink,
+  HeartHandshake,
   HeartPulse,
   Mail,
   MapPin,
@@ -41,20 +43,20 @@ import { buildFaqJsonLd, buildPageMetadata, buildWebPageJsonLd } from "@/lib/seo
 
 export const metadata = buildPageMetadata({
   title:
-    "BBT Healthcare, Hebbagodi | Multispeciality OPD, Day Care & Surgical Centre in Bengaluru",
+    "BBT Healthcare, Electronic City | Cardiac, Pediatric, Gynaecology & Multispeciality Hospital in Bengaluru",
   description:
-    "BBT Healthcare in Hebbagodi, Bengaluru offers 10 clinical & surgical specialities including Laparoscopic & Robotic Surgery, Urology, Cardiology, Orthopedics, Pediatrics, Gynecology, Premium Day Care with tertiary monitoring, Trauma Care, Minor OT, Blood Lab, ECG, and Pharmacy.",
+    "Trusted multispeciality OPD & Day Care hospital in Electronic City, Bengaluru. Consult senior Cardiologists, Pediatricians, Gynaecologists & Metabolic Specialists (Diabetes, Hypertension, Thyroid) with in-house 12-Lead ECG, Blood Lab, Trauma Care, Minor OT & Free-Delivery Pharmacy.",
   path: "/",
   keywords: [
-    "BBT Healthcare Hebbagodi",
-    "multispeciality hospital in Hebbagodi",
-    "hospital near Electronic City Bengaluru",
-    "day care facility Hebbagodi",
-    "general physician Hebbagodi",
-    "pediatrician Hebbagodi",
-    "laparoscopic and robotic surgeon Bengaluru",
-    "urologist Hebbagodi",
-    "trauma care Hebbagodi",
+    "BBT Healthcare Electronic City",
+    "multispeciality hospital in Electronic City",
+    "cardiologist in Electronic City Bengaluru",
+    "pediatrician in Electronic City",
+    "gynecologist in Electronic City",
+    "diabetes and thyroid clinic Electronic City",
+    "day care hospital Electronic City Phase 1",
+    "hospital near Neotown Electronic City",
+    "general physician Electronic City Bengaluru",
   ],
 });
 
@@ -95,23 +97,26 @@ export default async function HomePage() {
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-900/15 bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-900 shadow-2xs">
               <span className="h-2 w-2 rounded-full bg-brand-600" />
-              Care. Compassion. Commitment. · Hebbagodi, Bengaluru
+              Care. Compassion. Commitment. · Electronic City, Bengaluru
             </div>
 
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-ink-950 sm:text-5xl lg:text-[52px]">
               Multispeciality Clinical &amp; Day Care Excellence in{" "}
-              <span className="text-brand-900">Hebbagodi</span>
+              <span className="text-brand-900">Electronic City</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-600 sm:text-lg">
-              {settings.hospital_name} specializes in{" "}
+              {settings.hospital_name} delivers trusted{" "}
               <strong className="font-semibold text-ink-900">
-                Metabolic Disorders (Diabetes Mellitus, Hypertension, Thyroid
-                &amp; Dyslipidemia)
+                Cardiac Care, Pediatrics, Gynaecology &amp; Obstetrics
               </strong>{" "}
-              alongside 10 specialist departments, Premium OPD, Tertiary-Monitored
-              Day Care, Trauma Care, Minor OT, in-house Blood Lab, ECG, and
-              Pharmacy.
+              alongside our flagship{" "}
+              <strong className="font-semibold text-ink-900">
+                Metabolic Disorders Clinic (Diabetes, Hypertension, Thyroid &amp;
+                Dyslipidemia)
+              </strong>{" "}
+              — with 10 specialist departments, Premium OPD, Tertiary-Monitored
+              Day Care, Minor OT, in-house Blood Lab, 12-Lead ECG, and Pharmacy.
             </p>
 
             {/* Corporate Expertise Positioning Banner */}
@@ -230,10 +235,11 @@ export default async function HomePage() {
                   />
                   <div>
                     <p className="text-xs font-semibold text-ink-900">
-                      Hebbagodi Corridor
+                      Electronic City Corridor
                     </p>
                     <p className="mt-0.5 text-xs text-ink-600">
-                      Serving Hebbagodi, Electronic City &amp; Bommasandra
+                      Serving Electronic City Phase 1 &amp; 2, Neotown &amp;
+                      Bommasandra
                     </p>
                   </div>
                 </div>
@@ -262,8 +268,8 @@ export default async function HomePage() {
                 <strong className="text-[#7DE0FF]">
                   KIMS, Manipal, Narayana &amp; Kauvery Hospitals
                 </strong>{" "}
-                — right near you and your society in Electronic City &amp;
-                Hebbagodi at affordable prices.
+                — right near you and your society in Electronic City, Bengaluru
+                at affordable prices.
               </p>
             </div>
 
@@ -330,6 +336,131 @@ export default async function HomePage() {
       </section>
 
       {/* ================================================================= */}
+      {/* 1C. KEY FAMILY & HEART CARE HIGHLIGHTS — CARDIAC, PEDS & GYNAC    */}
+      {/* ================================================================= */}
+      <section className="border-t border-slate-100 bg-surface-ivory py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-700">
+              Trusted Family &amp; Specialist Care in Electronic City
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-ink-950 sm:text-4xl">
+              Dedicated Cardiac Care, Pediatrician &amp; Gynaecology Services
+              Right Near Your Home
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-ink-600">
+              Skip long hospital traffic across Bengaluru. Experience senior
+              specialists, on-site diagnostics, and warm, unhurried care for
+              every generation in Electronic City.
+            </p>
+          </div>
+
+          <div className="mt-9 grid gap-6 lg:grid-cols-3">
+            {[
+              {
+                icon: HeartPulse,
+                eyebrow: "Heart & Preventive Cardiology",
+                title: "Cardiac Care & On-Site 12-Lead ECG",
+                copy: "Protect every heartbeat close to home. Consult experienced cardiologists in Electronic City for blood pressure, chest discomfort evaluation, cholesterol & lipid control, resting 12-lead ECG, and tertiary-monitored day care.",
+                highlights: [
+                  "Same-visit 12-Lead ECG & Cardiac Blood Panels",
+                  "Hypertension, Cholesterol & Preventive Risk Care",
+                ],
+                href: "/specialities/cardiology",
+                bookHref: "/appointments?department=cardiology",
+                cta: "Book Cardiac Consultation",
+              },
+              {
+                icon: Baby,
+                eyebrow: "Newborn, Child & Adolescent Care",
+                title: "Pediatrician & Child Specialist",
+                copy: "Gentle, reassuring pediatric care right near your apartment society in Electronic City. From childhood fevers, allergies, and growth tracking to oxygen-driven nebulization — calm child-friendly consultations without crowded waiting rooms.",
+                highlights: [
+                  "Infant, Toddler & Adolescent OPD Consultations",
+                  "On-Site Pediatric Nebulization & Blood Lab",
+                ],
+                href: "/specialities/pediatrics",
+                bookHref: "/appointments?department=pediatrics",
+                cta: "Book Pediatrician Slot",
+              },
+              {
+                icon: HeartHandshake,
+                eyebrow: "Women's Health & Maternity Guidance",
+                title: "Gynaecology & Obstetrics Clinic",
+                copy: "Private, respectful women's healthcare across every stage of life in Electronic City. Dedicated antenatal & postnatal checkups, PCOS and thyroid-hormone support, menstrual care, and preventive screening in calm Premium OPD suites.",
+                highlights: [
+                  "Confidential Antenatal, PCOS & Preventive Care",
+                  "In-House Hormonal Blood Panels & Pharmacy",
+                ],
+                href: "/specialities/gynecology-obstetrics",
+                bookHref: "/appointments?department=gynecology-obstetrics",
+                cta: "Book Gynaecologist Slot",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <article
+                  key={item.title}
+                  className="clinical-card flex flex-col justify-between rounded-3xl p-6 sm:p-7"
+                >
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-900 text-white shadow-xs">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-brand-700">
+                        {item.eyebrow}
+                      </p>
+                    </div>
+
+                    <h3 className="mt-4 font-display text-xl font-bold text-ink-950">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-600">
+                      {item.copy}
+                    </p>
+
+                    <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4">
+                      {item.highlights.map((hl) => (
+                        <li
+                          key={hl}
+                          className="flex items-start gap-2 text-xs font-medium text-ink-800"
+                        >
+                          <CheckCircle2
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-600"
+                            aria-hidden="true"
+                          />
+                          <span>{hl}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-2.5 pt-2">
+                    <Link
+                      href={item.bookHref}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-800"
+                    >
+                      <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      {item.cta}
+                    </Link>
+                    <Link
+                      href={item.href}
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-semibold text-brand-900 transition hover:border-brand-700 hover:bg-brand-50"
+                    >
+                      Details
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
       {/* 2. ABOUT BBT HEALTHCARE                                           */}
       {/* ================================================================= */}
       <section className="border-t border-slate-100 bg-white py-16 sm:py-24">
@@ -339,7 +470,7 @@ export default async function HomePage() {
               <div className="relative aspect-[4/4.8] max-h-[540px] w-full">
                 <Image
                   src="/images/bbt-observation-ward.jpg"
-                  alt="Observation and Day Care Ward with multi-parameter patient monitoring at BBT Healthcare, Hebbagodi"
+                  alt="Observation and Day Care Ward with multi-parameter patient monitoring at BBT Healthcare, Electronic City"
                   fill
                   sizes="(max-width: 1024px) 100vw, 448px"
                   className="object-cover object-[center_62%]"
@@ -350,21 +481,21 @@ export default async function HomePage() {
 
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-700">
-              About BBT Healthcare, Hebbagodi
+              About BBT Healthcare, Electronic City
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-ink-950 sm:text-4xl">
               Hospital-grade clinical precision with the calm of a modern
               outpatient centre
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-600">
-              Designed for families and working professionals across Hebbagodi,
-              Electronic City, and Bommasandra, {settings.hospital_name} bridges
-              the gap between neighborhood clinics and crowded tertiary
-              hospitals. Patients consult senior medical and surgical
-              specialists in private OPD suites backed immediately by in-house
-              blood investigations, resting ECG, sterile Minor OT procedures,
-              nursing services, and a Premium Day Care facility with tertiary
-              care monitoring.
+              Designed for families and working professionals across Electronic
+              City Phase 1 &amp; 2, Neotown, and Bommasandra,{" "}
+              {settings.hospital_name} bridges the gap between neighborhood
+              clinics and crowded tertiary hospitals. Patients consult senior
+              medical and surgical specialists in private OPD suites backed
+              immediately by in-house blood investigations, resting ECG, sterile
+              Minor OT procedures, nursing services, and a Premium Day Care
+              facility with tertiary care monitoring.
             </p>
 
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -478,9 +609,9 @@ export default async function HomePage() {
                 Advanced Day Care, Minor OT, Trauma &amp; Diagnostics
               </h2>
               <p className="mt-3 text-base text-ink-600">
-                Every verified clinical facility at BBT Healthcare Hebbagodi is
-                integrated so consultations, blood tests, ECG, respiratory
-                support, and day-care monitoring happen seamlessly.
+                Every verified clinical facility at BBT Healthcare Electronic
+                City is integrated so consultations, blood tests, ECG,
+                respiratory support, and day-care monitoring happen seamlessly.
               </p>
             </div>
             <Link
@@ -606,7 +737,7 @@ export default async function HomePage() {
               </h2>
               <p className="mt-3 text-base text-ink-600">
                 Consult qualified medical and surgical specialists across all 10
-                verified departments at BBT Healthcare, Hebbagodi.
+                verified departments at BBT Healthcare, Electronic City.
               </p>
             </div>
             <Link
@@ -865,8 +996,8 @@ export default async function HomePage() {
                     </h3>
                     <p className="mt-1 max-w-2xl text-sm text-ink-600">
                       Visit our verified Google Business Profile for BBT
-                      Healthcare, Hebbagodi to read recent patient experiences
-                      or share your own feedback after your visit.
+                      Healthcare, Electronic City to read recent patient
+                      experiences or share your own feedback after your visit.
                     </p>
                   </div>
                 </div>
@@ -898,12 +1029,12 @@ export default async function HomePage() {
                 Visit BBT Healthcare
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold text-ink-950 sm:text-3xl">
-                Conveniently Located in Hebbagodi, Bengaluru
+                Conveniently Located in Electronic City, Bengaluru
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-600">
                 Easily accessible along Hosur Road for residents and tech-park
-                commuters from Hebbagodi, Electronic City Phase 1 &amp; 2,
-                Bommasandra, Kammasandra, and Chandapura.
+                commuters from Electronic City Phase 1 &amp; 2, Neotown,
+                Thirupalya, Bommasandra, and Chandapura.
               </p>
 
               <div className="mt-6 space-y-4 text-sm text-ink-700">
@@ -1025,7 +1156,8 @@ export default async function HomePage() {
             </h2>
             <p className="mt-3 text-base text-ink-600">
               Clear answers about appointments, specialities, day-care
-              monitoring, diagnostics, and visiting BBT Healthcare in Hebbagodi.
+              monitoring, diagnostics, and visiting BBT Healthcare in Electronic
+              City.
             </p>
           </div>
 
@@ -1056,8 +1188,7 @@ export default async function HomePage() {
                 <BbtPharmaLogo variant="light-bg" />
 
                 <h2 className="mt-5 font-display text-2xl font-extrabold text-ink-950 sm:text-3xl">
-                  Free Medicine Delivery Across Neo Town, Electronic City &amp;
-                  Hebbagodi
+                  Free Medicine Delivery Across Neo Town &amp; Electronic City
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-600 sm:text-base">
                   Located right alongside BBT Healthcare (Opp. GM Infinity, Near
