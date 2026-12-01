@@ -105,19 +105,22 @@ export default async function HomePage() {
               <span className="text-brand-900">Electronic City</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-600 sm:text-lg">
-              {settings.hospital_name} delivers trusted{" "}
-              <strong className="font-semibold text-ink-900">
-                Cardiac Care, Pediatrics, Gynaecology &amp; Obstetrics
-              </strong>{" "}
-              alongside our flagship{" "}
-              <strong className="font-semibold text-ink-900">
-                Metabolic Disorders Clinic (Diabetes, Hypertension, Thyroid &amp;
-                Dyslipidemia)
-              </strong>{" "}
-              — with 10 specialist departments, Premium OPD, Tertiary-Monitored
-              Day Care, Minor OT, in-house Blood Lab, 12-Lead ECG, and Pharmacy.
-            </p>
+            <div className="mt-5 max-w-xl rounded-2xl border border-brand-600/30 border-l-4 border-l-brand-900 bg-brand-50/90 px-4 py-3.5 shadow-2xs">
+              <p className="text-base font-bold leading-relaxed text-ink-950 sm:text-[17px]">
+                {settings.hospital_name} delivers trusted{" "}
+                <strong className="font-extrabold text-brand-900">
+                  Cardiac Care, Pediatrics, Gynaecology &amp; Obstetrics
+                </strong>{" "}
+                alongside our flagship{" "}
+                <strong className="font-extrabold text-brand-900">
+                  Metabolic Disorders Clinic (Diabetes, Hypertension, Thyroid
+                  &amp; Dyslipidemia)
+                </strong>{" "}
+                — with 10 specialist departments, Premium OPD,
+                Tertiary-Monitored Day Care, Minor OT, in-house Blood Lab,
+                12-Lead ECG, and Pharmacy.
+              </p>
+            </div>
 
             {/* Corporate Expertise Positioning Banner */}
             <div className="mt-5 max-w-xl rounded-2xl border border-brand-900/15 bg-white p-4 shadow-2xs">
